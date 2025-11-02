@@ -1,17 +1,19 @@
 import React from 'react';
 import { useTimer } from '../context/TimerContext';
-import { formatTime, calculateWaterAmount, calculateStepWaterAmount, DEFAULT_COFFEE_AMOUNT } from '../models';
+import { formatTime, calculateWaterAmount, calculateStepWaterAmount, DEFAULT_COFFEE_AMOUNT, BrewingMethod, BrewingStep } from '../models';
 
 interface StepDisplayProps {
   className?: string;
   adjustedWaterAmount?: number | null;
   coffeeDose?: number; // Add coffee dose to calculate water portions accurately
+  brewingMethod?: BrewingMethod | null; // Brewing method to show steps summary before starting
 }
 
 const StepDisplay: React.FC<StepDisplayProps> = ({
   className = '',
   adjustedWaterAmount = null,
-  coffeeDose = DEFAULT_COFFEE_AMOUNT
+  coffeeDose = DEFAULT_COFFEE_AMOUNT,
+  brewingMethod: propBrewingMethod = null
 }) => {
   const {
     currentStep,
@@ -141,12 +143,81 @@ const StepDisplay: React.FC<StepDisplayProps> = ({
     return adjustWaterAmount(description);
   };
 
+  // Helper function to determine step type and icon
+  const getStepTypeAndIcon = (step: BrewingStep) => {
+    // If step has water portion, it's a pour step
+    if (step.waterPortion && step.waterPortion > 0) {
+      return {
+        type: 'Pour',
+        icon: '🫖', // Kettle emoji
+        isPour: true
+      };
+    }
+    // Otherwise it's a wait step
+    return {
+      type: 'Wait',
+      icon: '⏳', // Hourglass emoji
+      isPour: false
+    };
+  };
+
+  // Show step summary when not running but brewing method is available
   if (!isRunning || !currentStep) {
+    const displayMethod = propBrewingMethod || brewingMethod;
+
+    if (!displayMethod) {
+      return (
+        <div className={`step-display-container ${className} p-6 bg-white rounded-lg shadow-md dark:bg-gray-800`}>
+          <p className="text-gray-500 dark:text-gray-400 text-center">
+            Select a brewing method to see instructions
+          </p>
+        </div>
+      );
+    }
+
     return (
       <div className={`step-display-container ${className} p-6 bg-white rounded-lg shadow-md dark:bg-gray-800`}>
-        <p className="text-gray-500 dark:text-gray-400 text-center">
-          Start brewing to see instructions
-        </p>
+        <h3 className="text-xl font-bold mb-4 dark:text-white">Brewing Steps</h3>
+        <div className="space-y-3">
+          {displayMethod.steps.map((step, index) => {
+            const { type, icon, isPour } = getStepTypeAndIcon(step);
+            const waterAmount = isPour ? calculateStepWaterAmount(step, coffeeDose, displayMethod.ratio) : null;
+
+            return (
+              <div
+                key={step.id}
+                className="flex items-start p-3 bg-gray-50 dark:bg-gray-700/50 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              >
+                <div className="flex-shrink-0 mr-3 text-2xl">
+                  {icon}
+                </div>
+                <div className="flex-grow min-w-0">
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span className="font-semibold text-gray-900 dark:text-white">
+                      Step {index + 1} – {type}
+                    </span>
+                    {waterAmount && (
+                      <span className="text-sm font-medium text-primary-700 dark:text-primary-400">
+                        {waterAmount}g
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-gray-700 dark:text-gray-300 mb-1">
+                    {step.description}
+                  </p>
+                  <div className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400">
+                    <span>⏱️ {formatTime(step.duration)}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-6 p-4 bg-primary-50 dark:bg-primary-900/20 rounded-md">
+          <p className="text-sm text-primary-800 dark:text-primary-300 text-center">
+            Click "Start Brewing" to begin the guided brewing process
+          </p>
+        </div>
       </div>
     );
   }

@@ -301,6 +301,11 @@ export const TimerProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     // and getCurrentStep() will handle advancement automatically
     if (manualStepIndex === null) return;
 
+    // CRITICAL: Only check for auto-advance if we're still on the same step as before
+    // This prevents checking immediately after a step change, when stepEnteredTime
+    // hasn't been updated yet (race condition)
+    if (currentStep.id !== previousStepId) return;
+
     const timeElapsedInStep = currentTime - stepEnteredTime;
 
     // If the current step has completed, advance to the next one
@@ -313,7 +318,7 @@ export const TimerProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setManualStepIndex(nextStepIndex);
       }
     }
-  }, [currentTime, stepEnteredTime, currentStep, brewingMethod, isRunning, manualStepIndex]);
+  }, [currentTime, stepEnteredTime, currentStep, brewingMethod, isRunning, manualStepIndex, previousStepId]);
 
   // Calculate progress percentages
   const progressPercent = totalTime > 0 ? (currentTime / totalTime) * 100 : 0;

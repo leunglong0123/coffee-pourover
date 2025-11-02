@@ -151,6 +151,7 @@ const BrewingPage: NextPage = () => {
             <StepDisplay
               adjustedWaterAmount={adjustedWaterAmount}
               coffeeDose={coffeeDose}
+              brewingMethod={method}
             />
           </div>
         </div>
