@@ -291,8 +291,15 @@ export const TimerProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   }, [currentStep, previousStepId, currentTime]);
 
   // Auto-advance to next step when current step completes
+  // This only applies when we're manually ahead of natural time (manualStepIndex is set)
+  // Natural progression is already handled by getCurrentStep()
   useEffect(() => {
     if (!isRunning || !currentStep || !brewingMethod) return;
+
+    // Only auto-advance if we're in a manually-skipped step
+    // If manualStepIndex is null, we're following natural progression
+    // and getCurrentStep() will handle advancement automatically
+    if (manualStepIndex === null) return;
 
     const timeElapsedInStep = currentTime - stepEnteredTime;
 
@@ -306,7 +313,7 @@ export const TimerProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setManualStepIndex(nextStepIndex);
       }
     }
-  }, [currentTime, stepEnteredTime, currentStep, brewingMethod, isRunning]);
+  }, [currentTime, stepEnteredTime, currentStep, brewingMethod, isRunning, manualStepIndex]);
 
   // Calculate progress percentages
   const progressPercent = totalTime > 0 ? (currentTime / totalTime) * 100 : 0;
