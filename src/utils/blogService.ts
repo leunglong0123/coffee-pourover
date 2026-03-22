@@ -63,7 +63,7 @@ Happy brewing!
     coverImage: '/images/blog/hario-v60.png',
     tags: ['brewing techniques', 'Hario V60', 'pour-over', 'coffee guide'],
     readingTime: 4,
-    relatedPosts: ['2', '3']
+    relatedPosts: ['2', '3', '4']
   },
   {
     id: '2',
@@ -203,15 +203,151 @@ Remember, the perfect water for coffee brewing is not necessarily the purest wat
     tags: ['water quality', 'coffee science', 'brewing tips'],
     readingTime: 5,
     relatedPosts: ['1', '2']
+  },
+  {
+    id: '4',
+    title: '手沖咖啡 4:6 法 - 酸甜濃度自由調整',
+    slug: '46-method-sweetness-concentration',
+    author: 'Coffee Expert',
+    date: '2024-01-10T08:00:00Z',
+    content: `
+# 手沖咖啡 4:6 法 - 酸甜濃度自由調整
+
+The 4:6 method was invented by **Tetsu Kasuya**, the 2016 World Brewers Cup Champion. This revolutionary technique gives you complete control over your coffee's sweetness, acidity, and concentration through simple adjustments to your pour ratios.
+
+## 4:6 的原理 (The 4:6 Principle)
+
+The method divides your total water into two parts:
+
+- **前 40%** (First 40%) → Controls **酸甜比例** (Sweetness vs Sourness)
+- **後 60%** (Last 60%) → Controls **濃度** (Concentration/Strength)
+
+### Basic Recipe
+
+- **Coffee**: 20g (medium-coarse grind)
+- **Water**: 300g at 92°C
+- **Ratio**: 1:15
+
+---
+
+## Part 1: 調整酸甜 (Adjusting Sweetness vs Sourness)
+
+The first 40% of water (120g) is split into **two pours**. The ratio between these pours determines the flavor balance:
+
+### 🍯 想要更甜 (More Sweetness)
+
+**Pour 1:** 40g → **Pour 2:** 80g → **Total:** 120g
+
+A smaller first pour extracts less acidity initially, then the larger second pour emphasizes sweetness.
+
+### ⚖️ 平衡風味 (Balanced - Standard)
+
+**Pour 1:** 50g → **Pour 2:** 70g → **Total:** 120g
+
+The classic ratio for a well-balanced cup with both acidity and sweetness.
+
+### 🍋 想要更酸 (More Sourness/Acidity)
+
+**Pour 1:** 70g → **Pour 2:** 50g → **Total:** 120g
+
+Or even more acidic:
+
+**Pour 1:** 80g → **Pour 2:** 40g → **Total:** 120g
+
+A larger first pour extracts more bright, fruity acids upfront, creating a more vibrant cup.
+
+---
+
+## Part 2: 調整濃度 (Adjusting Concentration)
+
+The remaining 60% of water (180g) controls the **body and strength**. You can divide this into different numbers of pours:
+
+### ☕ 標準濃度 (Standard Concentration) - 3 Pours
+
+**60g → 60g → 60g** = 180g total
+
+Three equal pours create a balanced, medium-bodied cup. This is the standard approach.
+
+### 🌊 較淡口感 (Lighter Body) - 4 Pours
+
+**45g → 45g → 45g → 45g** = 180g total
+
+More frequent, smaller pours create a cleaner, lighter cup with more clarity.
+
+### 💪 較濃口感 (Stronger/Bolder) - 2 Pours
+
+**90g → 90g** = 180g total
+
+Fewer, larger pours create a fuller-bodied, more concentrated cup.
+
+---
+
+## 完整沖煮步驟 (Complete Brewing Steps)
+
+1. **準備** - Rinse filter, add 20g coffee (medium-coarse), create a small well
+2. **第一注** - Pour your first amount (40-80g based on desired acidity)
+3. **等待** - Wait for complete drawdown (~45 seconds)
+4. **第二注** - Pour remaining first-half water
+5. **等待** - Wait for complete drawdown
+6. **後段注水** - Continue with your chosen concentration pours (2-4 pours)
+7. **完成** - Total brew time should be around 3:30
+
+---
+
+## 風味調整表 (Flavor Adjustment Chart)
+
+**甜+淡 (Sweet & Light):** 40, 80 + 45, 45, 45, 45
+
+**甜+標準 (Sweet & Medium):** 40, 80 + 60, 60, 60
+
+**甜+濃 (Sweet & Strong):** 40, 80 + 90, 90
+
+**平衡+淡 (Balanced & Light):** 50, 70 + 45, 45, 45, 45
+
+**平衡+標準 (Balanced & Medium):** 50, 70 + 60, 60, 60
+
+**平衡+濃 (Balanced & Strong):** 50, 70 + 90, 90
+
+**酸+淡 (Bright & Light):** 70, 50 + 45, 45, 45, 45
+
+**酸+標準 (Bright & Medium):** 70, 50 + 60, 60, 60
+
+**酸+濃 (Bright & Strong):** 70, 50 + 90, 90
+
+---
+
+## Pro Tips
+
+- **Gently shake** the dripper after each pour to even out extraction
+- Use a **medium-coarse grind** - coarser than typical V60
+- **Wait for complete drawdown** between each pour
+- Water temperature: **92°C** works well for most beans
+- Experiment with different combinations to find your perfect cup!
+
+The beauty of the 4:6 method is its flexibility. Once you understand the principles, you can dial in any coffee to match your taste preferences. Happy brewing! ☕
+    `,
+    excerpt: '世界冠軍 4:6 手沖法完整教學 - 學會如何透過調整注水比例來控制咖啡的酸甜度和濃度。Learn the World Champion 4:6 pour-over method and how to adjust sweetness, acidity, and concentration.',
+    coverImage: '/images/blog/46-method.png',
+    tags: ['4:6 method', 'Tetsu Kasuya', 'pour-over', 'brewing techniques', 'V60', '手沖咖啡'],
+    readingTime: 6,
+    relatedPosts: ['1', '2']
   }
 ];
 
-// Initialize blog posts in local storage if not already present
+// Initialize blog posts in local storage, merging any new sample posts
 const initializeBlogPosts = (): void => {
   if (typeof window !== 'undefined') {
     const storedPosts = localStorage.getItem(STORAGE_KEY);
     if (!storedPosts) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sampleBlogPosts));
+    } else {
+      // Merge new sample posts that don't exist in storage
+      const existingPosts: BlogPost[] = JSON.parse(storedPosts);
+      const existingIds = new Set(existingPosts.map(p => p.id));
+      const newPosts = sampleBlogPosts.filter(p => !existingIds.has(p.id));
+      if (newPosts.length > 0) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...existingPosts, ...newPosts]));
+      }
     }
   }
 };

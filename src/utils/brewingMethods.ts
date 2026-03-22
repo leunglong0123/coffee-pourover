@@ -520,6 +520,55 @@ export const hoffmannMethod: BrewingMethod = {
   visualRepresentation: 'v60',
 };
 
+// Single Pour Method - Simple beginner-friendly technique
+export const singlePourMethod: BrewingMethod = {
+  id: 'singlepour',
+  name: 'Single Pour',
+  icon: '💧',
+  ratio: { coffee: 1, water: 15 },
+  grindSize: 'medium-fine',
+  steps: [
+    {
+      id: 'singlepour-step1',
+      description: 'Fold filter and rinse with hot water, discard water',
+      duration: 20,
+      actionRequired: true,
+      visualIndicator: 'rinse',
+    },
+    {
+      id: 'singlepour-step2',
+      description: 'Add 20g coffee grounds with a small divot in the center',
+      duration: 10,
+      actionRequired: true,
+      visualIndicator: 'add-coffee',
+    },
+    {
+      id: 'singlepour-step3',
+      description: 'Pour slowly from center outward in circles until 300g',
+      duration: 45,
+      actionRequired: true,
+      visualIndicator: 'pour-1',
+      waterPortion: 1, // Main pour - 90% of water
+    },
+    {
+      id: 'singlepour-step4',
+      description: 'Stir gently: outside to inside, top to bottom',
+      duration: 10,
+      actionRequired: true,
+      visualIndicator: 'wait',
+    },
+    {
+      id: 'singlepour-step5',
+      description: 'Allow all water to drain through',
+      duration: 55,
+      actionRequired: false,
+      visualIndicator: 'drain',
+    },
+  ],
+  totalTime: 140, // 2:25 in seconds
+  visualRepresentation: 'v60',
+};
+
 // Tetsu Kasuya's 4:6 Method - World Champion Barista Technique
 export const fourSixMethod: BrewingMethod = {
   id: 'foursix',
@@ -631,6 +680,7 @@ export const brewingMethods: BrewingMethod[] = [
   origamiMethod,
   hoffmannMethod,
   fourSixMethod,
+  singlePourMethod,
 ];
 
 // Helper function to get a brewing method by ID (includes custom guides)
