@@ -30,3 +30,6 @@ tasks/
 
 # Next.js
 .next/
+
+# TypeScript build cache
+*.tsbuildinfo
