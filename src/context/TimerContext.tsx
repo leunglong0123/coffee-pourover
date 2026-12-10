@@ -59,7 +59,8 @@ export const TimerProvider: React.FC<{ children: ReactNode }> = ({ children }) =
           totalTime: savedTotalTime, 
           startTime: savedStartTime, 
           pausedTime: savedPausedTime,
-          methodId
+          methodId,
+          ratio: savedRatio
         } = JSON.parse(savedState);
         
         setIsRunning(savedIsRunning);
@@ -88,7 +89,8 @@ export const TimerProvider: React.FC<{ children: ReactNode }> = ({ children }) =
           import('../utils/brewingMethods').then(({ getBrewingMethodById }) => {
             const method = getBrewingMethodById(methodId);
             if (method) {
-              setBrewingMethod(method);
+              // Re-apply the custom coffee:water ratio the brew was started with
+              setBrewingMethod(savedRatio ? { ...method, ratio: savedRatio } : method);
             }
           });
         }
@@ -110,7 +112,8 @@ export const TimerProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         totalTime,
         startTime,
         pausedTime,
-        methodId: brewingMethod.id
+        methodId: brewingMethod.id,
+        ratio: brewingMethod.ratio
       };
       
       localStorage.setItem('timerState', JSON.stringify(stateToSave));

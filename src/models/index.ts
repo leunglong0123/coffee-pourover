@@ -21,6 +21,7 @@ export interface BrewingMethod {
 export interface UserPreferences {
   preferredMethod?: string;
   customCoffeeAmounts?: Record<string, number>; // methodId -> coffee amount in grams
+  customRatios?: Record<string, number>; // methodId -> grams of water per 1g of coffee (e.g. 15 for 1:15)
   darkMode: boolean;
   darkModeOverridden?: boolean; // Tracks if user has explicitly set a theme preference
 }
@@ -43,6 +44,45 @@ export const formatTime = (seconds: number): string => {
 };
 
 export const DEFAULT_COFFEE_AMOUNT = 20; // grams
+
+// Allowed range for a custom coffee:water ratio (grams of water per 1g of coffee)
+export const MIN_RATIO_WATER = 10;
+export const MAX_RATIO_WATER = 20;
+export const RATIO_WATER_STEP = 0.5;
+
+// Grams of water per 1g of coffee for a ratio, e.g. { coffee: 1, water: 15 } -> 15
+export const getRatioWater = (ratio: { coffee: number; water: number }): number => {
+  return ratio.water / ratio.coffee;
+};
+
+// Keep a ratio within the allowed range, rounded to one decimal place
+export const clampRatioWater = (water: number): number => {
+  const clamped = Math.min(MAX_RATIO_WATER, Math.max(MIN_RATIO_WATER, water));
+  return Math.round(clamped * 10) / 10;
+};
+
+// The ratio to brew with: the user's custom ratio for this method if set, else the method's own
+export const getEffectiveRatio = (
+  method: BrewingMethod,
+  customRatios?: Record<string, number>
+): { coffee: number; water: number } => {
+  const custom = customRatios?.[method.id];
+  if (typeof custom === 'number' && custom > 0) {
+    return { coffee: 1, water: custom };
+  }
+  return method.ratio;
+};
+
+// A copy of the method that uses the given ratio
+export const withRatio = (
+  method: BrewingMethod,
+  ratio: { coffee: number; water: number }
+): BrewingMethod => {
+  if (ratio.coffee === method.ratio.coffee && ratio.water === method.ratio.water) {
+    return method;
+  }
+  return { ...method, ratio };
+};
 
 // Calculate water amount for a specific step based on coffee dose and ratio
 export const calculateStepWaterAmount = (

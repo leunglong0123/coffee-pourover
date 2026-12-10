@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTimer } from '../context/TimerContext';
 import { formatTime, calculateWaterAmount, calculateStepWaterAmount, DEFAULT_COFFEE_AMOUNT, BrewingMethod, BrewingStep } from '../models';
+import { getBrewingMethodById } from '../utils/brewingMethods';
 
 interface StepDisplayProps {
   className?: string;
@@ -27,8 +28,13 @@ const StepDisplay: React.FC<StepDisplayProps> = ({
     stepEnteredTime
   } = useTimer();
 
-  // Calculate water adjustment ratio if custom amount is set
-  const defaultWater = brewingMethod ? calculateWaterAmount(DEFAULT_COFFEE_AMOUNT, brewingMethod.ratio) : 0;
+  // Calculate water adjustment ratio if a custom amount or ratio is set.
+  // Compare against the recipe's own ratio, since step texts such as "Add 50ml"
+  // are written for the standard recipe.
+  const recipeRatio = brewingMethod
+    ? (getBrewingMethodById(brewingMethod.id)?.ratio ?? brewingMethod.ratio)
+    : null;
+  const defaultWater = recipeRatio ? calculateWaterAmount(DEFAULT_COFFEE_AMOUNT, recipeRatio) : 0;
   const waterAdjustmentRatio = adjustedWaterAmount && defaultWater > 0
     ? adjustedWaterAmount / defaultWater
     : 1;
@@ -286,7 +292,7 @@ const StepDisplay: React.FC<StepDisplayProps> = ({
         
         {waterAdjustmentRatio !== 1 && (
           <div className="water-adjustment-indicator mb-4 p-3 bg-primary-50 text-primary-800 rounded-md dark:bg-primary-900/30 dark:text-primary-300 dark:border dark:border-primary-800/50">
-            <span className="font-medium">Adjusted Recipe:</span> All water amounts shown are adjusted based on your custom coffee amount.
+            <span className="font-medium">Adjusted Recipe:</span> All water amounts shown are adjusted based on your custom coffee amount and ratio.
           </div>
         )}
         

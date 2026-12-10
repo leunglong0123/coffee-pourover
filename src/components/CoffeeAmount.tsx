@@ -1,5 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { BrewingMethod, calculateWaterAmount, DEFAULT_COFFEE_AMOUNT } from '../models';
+import {
+  BrewingMethod,
+  calculateWaterAmount,
+  clampRatioWater,
+  DEFAULT_COFFEE_AMOUNT,
+  getEffectiveRatio,
+  getRatioWater,
+  MAX_RATIO_WATER,
+  MIN_RATIO_WATER,
+  RATIO_WATER_STEP,
+} from '../models';
 import { usePreferences } from '../context/PreferencesContext';
 
 interface CoffeeAmountProps {
@@ -13,20 +23,34 @@ const CoffeeAmount: React.FC<CoffeeAmountProps> = ({
   className = '',
   onAmountChange
 }) => {
-  const { preferences, setCustomCoffeeAmount } = usePreferences();
+  const { preferences, setCustomCoffeeAmount, setCustomRatio } = usePreferences();
   
   // Get saved coffee amount or use default
   const savedAmount = preferences.customCoffeeAmounts?.[method.id];
   const [coffeeAmount, setCoffeeAmount] = useState(savedAmount || DEFAULT_COFFEE_AMOUNT);
-  const [waterAmount, setWaterAmount] = useState(calculateWaterAmount(coffeeAmount, method.ratio));
+
+  // Ratio: the method's own ratio, or the user's custom ratio for this method
+  const defaultRatioWater = getRatioWater(method.ratio);
+  const ratio = getEffectiveRatio(method, preferences.customRatios);
+  const ratioWater = getRatioWater(ratio);
+  const isCustomRatio = ratioWater !== defaultRatioWater;
+  // Text being typed in the ratio box, so partial input such as "15." is allowed
+  const [ratioInput, setRatioInput] = useState(String(ratioWater));
+
+  const [waterAmount, setWaterAmount] = useState(calculateWaterAmount(coffeeAmount, ratio));
   const [showFeedback, setShowFeedback] = useState(false);
+
+  // Keep the ratio box in step with the saved ratio (e.g. after loading or reset)
+  useEffect(() => {
+    setRatioInput(String(ratioWater));
+  }, [ratioWater]);
   
   // Reference to track previous values for animation
   const prevWaterAmountRef = useRef(waterAmount);
   
   // Recalculate water amount when coffee amount or ratio changes
   useEffect(() => {
-    const calculatedWater = calculateWaterAmount(coffeeAmount, method.ratio);
+    const calculatedWater = calculateWaterAmount(coffeeAmount, { coffee: 1, water: ratioWater });
     setWaterAmount(calculatedWater);
     
     // Notify parent component if amount changes
@@ -40,7 +64,7 @@ const CoffeeAmount: React.FC<CoffeeAmountProps> = ({
       const timer = setTimeout(() => setShowFeedback(false), 1000);
       return () => clearTimeout(timer);
     }
-  }, [coffeeAmount, method.ratio, onAmountChange]);
+  }, [coffeeAmount, ratioWater, onAmountChange]);
   
   // Update ref when water amount changes
   useEffect(() => {
@@ -71,9 +95,47 @@ const CoffeeAmount: React.FC<CoffeeAmountProps> = ({
     }
   };
   
-  // Calculate adjustments for brew instructions
+  // Save a new ratio; going back to the method's own ratio removes the custom one
+  const updateRatio = (water: number) => {
+    const next = clampRatioWater(water);
+    setCustomRatio(method.id, next === defaultRatioWater ? null : next);
+    setRatioInput(String(next));
+  };
+
+  const handleRatioIncrement = () => updateRatio(ratioWater + RATIO_WATER_STEP);
+  const handleRatioDecrement = () => updateRatio(ratioWater - RATIO_WATER_STEP);
+
+  const handleRatioInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const text = e.target.value;
+    setRatioInput(text);
+    const value = parseFloat(text);
+    // Save straight away only when the value is already in range
+    if (!isNaN(value) && value >= MIN_RATIO_WATER && value <= MAX_RATIO_WATER) {
+      const next = clampRatioWater(value);
+      setCustomRatio(method.id, next === defaultRatioWater ? null : next);
+    }
+  };
+
+  // On leaving the box, bring out-of-range or empty input back to a valid ratio
+  const handleRatioBlur = () => {
+    const value = parseFloat(ratioInput);
+    if (isNaN(value)) {
+      setRatioInput(String(ratioWater));
+    } else {
+      updateRatio(value);
+    }
+  };
+
+  const handleReset = () => {
+    setCoffeeAmount(DEFAULT_COFFEE_AMOUNT);
+    setCustomRatio(method.id, null);
+  };
+
+  const isDefault = coffeeAmount === DEFAULT_COFFEE_AMOUNT && !isCustomRatio;
+
+  // Calculate adjustments for brew instructions: total water compared with the standard recipe
   const getAdjustmentRatio = () => {
-    return coffeeAmount / DEFAULT_COFFEE_AMOUNT;
+    return waterAmount / calculateWaterAmount(DEFAULT_COFFEE_AMOUNT, method.ratio);
   };
   
   // Get brew instruction adjustments
@@ -150,13 +212,54 @@ const CoffeeAmount: React.FC<CoffeeAmountProps> = ({
         </div>
       </div>
       
-      <div className="mt-4 space-y-2">
-        <div className="text-sm text-gray-500 dark:text-gray-400">
-          Ratio: 1:{method.ratio.water} (Coffee:Water)
+      <div className="mt-4">
+        <label
+          htmlFor={`ratio-${method.id}`}
+          className="block text-sm text-gray-600 mb-2 dark:text-gray-400"
+        >
+          Ratio (Coffee:Water)
+        </label>
+        <div className="flex items-center">
+          <span className="mr-2 font-medium dark:text-white">1 :</span>
+          <button
+            onClick={handleRatioDecrement}
+            className="px-3 py-1 bg-gray-200 text-gray-700 rounded-l hover:bg-gray-300 transition-colors dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+            disabled={ratioWater <= MIN_RATIO_WATER}
+            aria-label="Decrease water ratio"
+          >
+            -
+          </button>
+          <input
+            id={`ratio-${method.id}`}
+            type="number"
+            value={ratioInput}
+            onChange={handleRatioInputChange}
+            onBlur={handleRatioBlur}
+            min={MIN_RATIO_WATER}
+            max={MAX_RATIO_WATER}
+            step={RATIO_WATER_STEP}
+            className="w-16 text-center py-1 border-y border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+            aria-label="Grams of water per gram of coffee"
+          />
+          <button
+            onClick={handleRatioIncrement}
+            className="px-3 py-1 bg-gray-200 text-gray-700 rounded-r hover:bg-gray-300 transition-colors dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+            disabled={ratioWater >= MAX_RATIO_WATER}
+            aria-label="Increase water ratio"
+          >
+            +
+          </button>
         </div>
-        
+        <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
+          {isCustomRatio
+            ? `Custom ratio (recipe default is 1:${defaultRatioWater}). Lower is stronger, higher is lighter.`
+            : `Recipe default. Choose between 1:${MIN_RATIO_WATER} and 1:${MAX_RATIO_WATER}.`}
+        </p>
+      </div>
+
+      <div className="mt-4 space-y-2">
         <div className={`text-sm py-2 px-3 rounded-md transition-all duration-300 ${
-          coffeeAmount !== DEFAULT_COFFEE_AMOUNT 
+          !isDefault 
             ? 'bg-primary-50 text-primary-800 border border-primary-100 dark:bg-primary-900/20 dark:text-primary-300 dark:border-primary-800/50' 
             : 'text-gray-500 dark:text-gray-400'
         }`}>
@@ -165,13 +268,13 @@ const CoffeeAmount: React.FC<CoffeeAmountProps> = ({
         
         <div className="flex justify-end mt-2">
           <button 
-            onClick={() => setCoffeeAmount(DEFAULT_COFFEE_AMOUNT)}
+            onClick={handleReset}
             className={`text-xs px-2 py-1 rounded ${
-              coffeeAmount !== DEFAULT_COFFEE_AMOUNT 
+              !isDefault 
                 ? 'bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600' 
                 : 'bg-gray-100 text-gray-400 cursor-default dark:bg-gray-800 dark:text-gray-500'
             }`}
-            disabled={coffeeAmount === DEFAULT_COFFEE_AMOUNT}
+            disabled={isDefault}
           >
             Reset to Default
           </button>
