@@ -7,9 +7,15 @@ export interface BlogPost {
   content: string;
   excerpt: string;
   coverImage: string;
+  coverImageAlt?: string; // descriptive alt text for the cover image
   tags: string[];
   readingTime: number; // in minutes
   relatedPosts?: string[]; // IDs of related posts
+  lang?: string; // BCP 47 language tag, e.g. 'en' or 'zh-Hant'. Defaults to 'en'.
+  translations?: Record<string, string>; // language tag -> slug of the same post in that language
+  metaTitle?: string; // SEO title (50-60 characters). Falls back to title.
+  metaDescription?: string; // SEO description (150-160 characters). Falls back to excerpt.
+  keywords?: string[]; // extra SEO keywords. Falls back to tags.
 }
 
 export interface BlogPostMetadata {
@@ -46,14 +52,16 @@ export interface BlogPostStructuredData {
     "@id": string;
   };
   description: string;
+  inLanguage: string;
+  keywords: string;
 }
 
 export const generateBlogStructuredData = (post: BlogPost, siteUrl: string): BlogPostStructuredData => {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
-    image: [post.coverImage],
+    headline: post.metaTitle || post.title,
+    image: [post.coverImage.startsWith('http') ? post.coverImage : `${siteUrl}${post.coverImage}`],
     datePublished: post.date,
     author: {
       "@type": "Person",
@@ -71,7 +79,9 @@ export const generateBlogStructuredData = (post: BlogPost, siteUrl: string): Blo
       "@type": "WebPage",
       "@id": `${siteUrl}/blog/${post.slug}`
     },
-    description: post.excerpt
+    description: post.metaDescription || post.excerpt,
+    inLanguage: post.lang || 'en',
+    keywords: (post.keywords || post.tags).join(', ')
   };
 };
 

@@ -331,6 +331,186 @@ The beauty of the 4:6 method is its flexibility. Once you understand the princip
     tags: ['4:6 method', 'Tetsu Kasuya', 'pour-over', 'brewing techniques', 'V60', '手沖咖啡'],
     readingTime: 6,
     relatedPosts: ['1', '2']
+  },
+  {
+    id: '5',
+    title: 'El Paraíso Coffee: Diego Bermúdez, Thermal Shock Processing and How to Brew It',
+    slug: 'el-paraiso-coffee-thermal-shock-brew-guide',
+    author: 'Coffee Expert',
+    date: '2026-12-10T08:00:00Z',
+    lang: 'en',
+    translations: { 'zh-Hant': 'el-paraiso-coffee-thermal-shock-brew-guide-zh-hant' },
+    metaTitle: 'El Paraíso Coffee: Thermal Shock Process & Pour-Over Guide',
+    metaDescription: 'Finca El Paraíso in Cauca, Colombia: how Diego Bermúdez\'s double anaerobic thermal shock process works, what Lychee lots taste like, and a V60 recipe.',
+    keywords: ['El Paraíso coffee', 'Finca El Paraíso', 'Diego Bermúdez', 'thermal shock coffee', 'double anaerobic coffee', 'El Paraíso Lychee', 'Cauca Colombia coffee', 'pour-over recipe'],
+    content: `
+If you have seen a bag of Colombian coffee that promises lychee, peach or rose on the label, there is a good chance it came from **Finca El Paraíso**. Few farms have shaped the conversation around experimental processing as much as this one. This guide covers where El Paraíso coffee comes from, how its **thermal shock** process works, what the cups taste like, and how to brew it well as a pour-over.
+
+## Where Is Finca El Paraíso?
+
+Finca El Paraíso sits in the mountains of **Cauca, in southwest Colombia**, at roughly **1,900 metres above sea level**. The climate is cool and humid with little change between seasons, and winds from the Pacific keep temperatures low. Slow cherry ripening at this altitude builds sugar and acidity, which gives the processing team plenty of material to work with.
+
+The farm is run by **Diego Samuel Bermúdez** and his family. Diego studied agribusiness, and he and his family later founded **Indestec**, a company built around applying technology to coffee farming and processing. Lots from the family's farms have placed in the **Cup of Excellence** competition several times.
+
+Most of El Paraíso's famous lots are **Castillo**, a disease-resistant variety that is common across Colombia and is not usually associated with exotic flavours. That is part of what makes the farm interesting: much of the character in the cup comes from how the coffee is processed, not only from the variety. The farm also produces lots of Geisha and Pink Bourbon.
+
+## What Is Thermal Shock Processing?
+
+"Thermal shock" is the name most roasters use for El Paraíso's signature method. It is a **double anaerobic fermentation** followed by a quick hot and cold wash. Details vary from lot to lot, but roasters describe the main steps like this:
+
+1. **Selective picking.** Only ripe cherries are harvested, then cleaned (often with ozonated water) to reduce unwanted microbes.
+2. **First anaerobic fermentation.** Whole cherries ferment in sealed stainless steel tanks with no oxygen, at a controlled cool temperature, for roughly two days.
+3. **Second fermentation.** The cherries are pulped, and the beans ferment again in their mucilage, often with selected yeast and bacteria cultures that the team has isolated and grown.
+4. **Thermal shock.** The beans are washed in hot water at about **40°C**, then immediately in cold water at about **12°C**. The hot wash is said to help the seed take up aromatics from the fermentation. The cold wash stops fermentation at the right moment.
+5. **Controlled drying.** Instead of drying on patios, the beans dry slowly in mechanical dryers or dehumidifiers at low temperature, which keeps the result consistent.
+
+Every stage is measured: pH, temperature, sugar levels and time. That control is why El Paraíso lots taste so consistent from one harvest to the next.
+
+### A Note on Transparency
+
+Thermal shock coffees are part of a wider debate in specialty coffee about co-fermentation and "infused" coffees. El Paraíso has said its cultures come from the coffee cherry itself, while some roasters describe the cultures as derived from fruit microorganisms. If you care about exactly how a coffee was made, ask your roaster. A good one will tell you what they know about the lot.
+
+## What Does El Paraíso Coffee Taste Like?
+
+Expect a cup that is **very aromatic, sweet and fruit-forward**, with a syrupy body and a long finish. Some well-known lots and the notes roasters list for them:
+
+* **Lychee:** lychee, peach, white grape, green apple and honey. The most famous El Paraíso coffee.
+* **Red Plum:** dark plum, red wine and cacao.
+* **Rose / floral lots:** rose, hibiscus and tea-like sweetness.
+* **Geisha lots:** jasmine, bergamot and stone fruit, with the clarity Geisha is known for.
+
+Because the fermentation is so controlled, these coffees rarely taste "boozy" or funky the way some wild-fermented naturals can. They are clean, but loud.
+
+## How to Brew El Paraíso Coffee (V60 Recipe)
+
+Heavily processed coffees tend to be **very soluble**. They extract quickly, so the usual light-roast advice of very hot water and a fine grind can push them into bitterness. Start a little gentler:
+
+* **Coffee:** 15g
+* **Water:** 240g (ratio **1:16**)
+* **Water temperature:** 88-90°C
+* **Grind:** medium, slightly coarser than your usual V60 grind
+* **Target brew time:** 2:30-2:50
+
+### Steps
+
+1. **0:00 - Bloom** with 45g of water. Swirl gently so every ground is wet.
+2. **0:40 - First pour** up to 120g, in slow circles.
+3. **1:10 - Second pour** up to 180g.
+4. **1:40 - Final pour** up to 240g, then give the dripper one gentle swirl.
+5. Let it drain fully. Taste once it has cooled a little, because the fruit and florals open up as the temperature drops.
+
+You can follow this recipe step by step with the [brewing timer](/brewing), and change the ratio there if you want a stronger or lighter cup. For more control over sweetness and body, the [4:6 method](/blog/46-method-sweetness-concentration) also works very well with these coffees.
+
+### Dialling In
+
+* **Too sharp or thin?** Grind a touch finer, or raise the temperature to 91°C.
+* **Bitter, drying or heavy?** Grind coarser, drop to 87°C, or try a weaker ratio such as 1:17.
+* **Aromas muted?** Rest the beans longer. Many thermal shock lots taste best 2-4 weeks after roasting.
+
+Water also matters. Soft, low-alkalinity water lets the fruit acidity come through. See our guide on [water quality](/blog/impact-of-water-quality-on-coffee) for more.
+
+## Is El Paraíso Coffee Worth It?
+
+El Paraíso lots usually cost more than a typical Colombian coffee, and the flavours are bold enough that they divide opinion. If you enjoy fruit-forward, aromatic coffee, or you are curious about what processing can do to a cup, a bag of El Paraíso Lychee is one of the best introductions to modern experimental coffee. If you prefer chocolate and nut notes, a classic washed Colombian may suit you better.
+
+Either way, brew it with care, take notes, and let the coffee show you what it can do. Happy brewing!
+    `,
+    excerpt: 'Finca El Paraíso in Cauca, Colombia is famous for thermal shock coffees like its Lychee lot. Learn how Diego Bermúdez\'s process works, what it tastes like, and how to brew it.',
+    coverImage: '/images/blog/el-paraiso.png',
+    coverImageAlt: 'El Paraíso coffee from Cauca, Colombia: thermal shock processing and pour-over guide',
+    tags: ['El Paraíso', 'Colombian coffee', 'coffee processing', 'pour-over', 'coffee origins'],
+    readingTime: 6,
+    relatedPosts: ['6', '4', '3']
+  },
+  {
+    id: '6',
+    title: 'El Paraíso 咖啡完整指南：Diego Bermúdez 熱衝擊處理法與手沖配方',
+    slug: 'el-paraiso-coffee-thermal-shock-brew-guide-zh-hant',
+    author: 'Coffee Expert',
+    date: '2026-12-10T08:00:00Z',
+    lang: 'zh-Hant',
+    translations: { en: 'el-paraiso-coffee-thermal-shock-brew-guide' },
+    metaTitle: 'El Paraíso 咖啡指南：熱衝擊處理法、荔枝風味與手沖配方',
+    metaDescription: '哥倫比亞考卡 El Paraíso 天堂莊園介紹：Diego Bermúdez 的雙重厭氧熱衝擊處理法如何運作、荔枝批次的風味特色，以及適合 V60 的手沖配方與調整技巧。',
+    keywords: ['El Paraíso 咖啡', '天堂莊園', 'Diego Bermúdez', '熱衝擊處理法', '雙重厭氧', '荔枝咖啡', '哥倫比亞考卡', '手沖咖啡配方', '處理法'],
+    content: `
+如果你曾經看過一包標示著「荔枝」、「水蜜桃」或「玫瑰」風味的哥倫比亞咖啡，它很可能來自 **El Paraíso 天堂莊園（Finca El Paraíso）**。在實驗性處理法的發展上，很少莊園的影響力能與它相比。這篇文章會介紹 El Paraíso 咖啡的產地、**熱衝擊（Thermal Shock）處理法**的原理、杯中風味，以及如何用手沖把它沖得好喝。
+
+## El Paraíso 莊園在哪裡？
+
+El Paraíso 位於 **哥倫比亞西南部的考卡省（Cauca）** 山區，海拔約 **1,900 公尺**。當地氣候涼爽潮濕、四季變化不大，來自太平洋的風讓氣溫維持偏低。高海拔讓咖啡果實熟成得較慢，累積更多糖分與酸質，為後段處理提供了很好的基礎。
+
+莊園由 **Diego Samuel Bermúdez** 與家人經營。Diego 主修農業企業管理，之後與家人創立了 **Indestec** 公司，致力於把科技應用在咖啡種植和處理上。家族莊園的批次曾多次在 **卓越杯（Cup of Excellence）** 比賽中獲得名次。
+
+El Paraíso 最有名的批次大多是 **卡斯提優（Castillo）** 品種。這是一個在哥倫比亞非常普遍、抗病力強的品種，一般不會讓人聯想到奇異的風味。這正是它有趣的地方：杯中的特色很大程度來自處理法，而不只是品種。莊園也有生產藝伎（Geisha）和粉紅波旁（Pink Bourbon）批次。
+
+## 什麼是熱衝擊處理法？
+
+「熱衝擊」是大多數烘豆商對 El Paraíso 招牌處理法的稱呼。它是一種 **雙重厭氧發酵（Double Anaerobic）**，最後再用一熱一冷的水快速清洗。每個批次的細節不同，但烘豆商普遍這樣描述主要步驟：
+
+1. **精選採收**：只採收成熟的果實，並用臭氧水等方式清洗，減少不需要的微生物。
+2. **第一次厭氧發酵**：整顆果實放進密封的不鏽鋼槽，在無氧、低溫可控的環境下發酵大約兩天。
+3. **第二次發酵**：果實去皮後，咖啡豆帶著果膠再次發酵，通常會加入團隊自行分離培養的酵母和菌種。
+4. **熱衝擊**：先用約 **40°C** 的熱水清洗咖啡豆，再立即用約 **12°C** 的冷水清洗。一般認為熱水有助種子吸收發酵產生的香氣，冷水則在適當的時間點停止發酵。
+5. **控制乾燥**：不在曬場日曬，而是在低溫的機械乾燥機或除濕設備中慢慢乾燥，讓品質更穩定。
+
+每一個階段都有數據監控，包括酸鹼值、溫度、糖度和時間。這種精準控制，正是 El Paraíso 每一年的批次風味都很穩定的原因。
+
+### 關於透明度
+
+熱衝擊咖啡也是精品咖啡界關於「共同發酵」與「風味添加（infused）」爭議的一部分。El Paraíso 表示使用的菌種來自咖啡果實本身，但也有烘豆商形容這些菌種源自水果微生物。如果你很在意一支咖啡的製作方式，可以直接詢問你的烘豆商，好的烘豆商會告訴你他們對這個批次的了解。
+
+## El Paraíso 咖啡是什麼味道？
+
+你可以期待一杯 **香氣奔放、甜感明顯、果香強烈** 的咖啡，口感如糖漿般滑順，尾韻悠長。幾個知名批次與烘豆商常見的風味描述：
+
+* **荔枝（Lychee）**：荔枝、水蜜桃、白葡萄、青蘋果、蜂蜜。這是 El Paraíso 最具代表性的咖啡。
+* **紅李（Red Plum）**：深色李子、紅酒、可可。
+* **玫瑰／花香系列**：玫瑰、洛神花、茶感甜味。
+* **藝伎批次**：茉莉、佛手柑、核果，以及藝伎特有的乾淨度。
+
+因為發酵過程控制得很精準，這些咖啡很少出現一些野生發酵日曬豆常見的酒味或雜味。它們乾淨，但風味非常鮮明。
+
+## 如何沖煮 El Paraíso 咖啡（V60 配方）
+
+經過大量處理的咖啡通常 **可溶性很高**，萃取速度快。如果照一般淺焙豆的建議，用很燙的水和很細的研磨，很容易萃取過度而變苦。建議先用溫和一點的參數：
+
+* **咖啡粉**：15g
+* **水量**：240g（粉水比 **1:16**）
+* **水溫**：88-90°C
+* **研磨度**：中等，比平常沖 V60 略粗
+* **目標時間**：2:30-2:50
+
+### 沖煮步驟
+
+1. **0:00 悶蒸**：注入 45g 水，輕輕搖晃濾杯，讓所有咖啡粉都均勻濕潤。
+2. **0:40 第一段注水**：以慢速畫圈注水至 120g。
+3. **1:10 第二段注水**：注水至 180g。
+4. **1:40 第三段注水**：注水至 240g，然後輕輕搖晃一次濾杯。
+5. 等待完全滴落。稍微放涼後再品嚐，溫度下降時果香和花香會更明顯。
+
+你可以用我們的 [沖煮計時器](/brewing) 一步一步跟著這個配方沖煮，也可以在那裡調整粉水比，讓咖啡更濃或更淡。如果想更細緻地控制甜感和濃度，[4:6 沖煮法](/blog/46-method-sweetness-concentration) 也非常適合這類咖啡。
+
+### 風味調整
+
+* **太尖酸或太稀薄？** 研磨調細一點，或把水溫提高到 91°C。
+* **苦、澀或太厚重？** 研磨調粗、水溫降到 87°C，或改用較淡的 1:17 粉水比。
+* **香氣不明顯？** 讓咖啡豆多養一段時間。很多熱衝擊批次在烘焙後 2 至 4 星期最好喝。
+
+水質也很重要。軟水、低鹼度的水能讓果酸表現得更好，詳情可參考我們的 [水質指南](/blog/impact-of-water-quality-on-coffee)（英文）。
+
+## El Paraíso 咖啡值得買嗎？
+
+El Paraíso 的批次通常比一般哥倫比亞咖啡貴，而且風味鮮明，喜好兩極。如果你喜歡果香和香氣濃郁的咖啡，或者想知道處理法能為一杯咖啡帶來多大的改變，一包 El Paraíso 荔枝是認識現代實驗性處理法最好的入門之一。如果你偏好巧克力和堅果調性，經典的哥倫比亞水洗豆可能更適合你。
+
+無論如何，用心沖煮、記錄每一杯的感受，讓咖啡告訴你它的可能性。祝你沖煮愉快！
+    `,
+    excerpt: '哥倫比亞考卡 El Paraíso 天堂莊園以荔枝等熱衝擊處理咖啡聞名。了解 Diego Bermúdez 的處理法如何運作、風味特色，以及最適合的手沖配方。',
+    coverImage: '/images/blog/el-paraiso.png',
+    coverImageAlt: '哥倫比亞考卡 El Paraíso 咖啡：熱衝擊處理法與手沖指南',
+    tags: ['El Paraíso', '哥倫比亞咖啡', '處理法', '手沖咖啡', '咖啡產地'],
+    readingTime: 6,
+    relatedPosts: ['5', '4', '3']
   }
 ];
 
