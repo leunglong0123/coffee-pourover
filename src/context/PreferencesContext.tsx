@@ -7,6 +7,7 @@ interface PreferencesContextType {
   updatePreferences: (newPreferences: Partial<UserPreferences>) => void;
   setPreferredMethod: (methodId: string) => void;
   setCustomCoffeeAmount: (methodId: string, amount: number) => void;
+  setCustomRatio: (methodId: string, water: number | null) => void;
   toggleDarkMode: () => void;
 }
 
@@ -87,6 +88,19 @@ export const PreferencesProvider: React.FC<{ children: ReactNode }> = ({ childre
     });
   };
 
+  // Set grams of water per 1g of coffee for a method; null removes the custom ratio
+  const setCustomRatio = (methodId: string, water: number | null) => {
+    setPreferences(prev => {
+      const customRatios = { ...prev.customRatios };
+      if (water === null) {
+        delete customRatios[methodId];
+      } else {
+        customRatios[methodId] = water;
+      }
+      return { ...prev, customRatios };
+    });
+  };
+
   const toggleDarkMode = () => {
     updatePreferences({ 
       darkMode: !preferences.darkMode,
@@ -101,6 +115,7 @@ export const PreferencesProvider: React.FC<{ children: ReactNode }> = ({ childre
         updatePreferences,
         setPreferredMethod,
         setCustomCoffeeAmount,
+        setCustomRatio,
         toggleDarkMode,
       }}
     >

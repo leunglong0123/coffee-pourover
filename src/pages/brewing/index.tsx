@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import Layout from '../../components/Layout';
@@ -7,8 +7,9 @@ import StepDisplay from '../../components/StepDisplay';
 import CoffeeAmount from '../../components/CoffeeAmount';
 // import FourSixMethodInfo from '../../components/FourSixMethodInfo';
 import { useTimer } from '../../context/TimerContext';
+import { usePreferences } from '../../context/PreferencesContext';
 import { getBrewingMethodById, v60Method } from '../../utils/brewingMethods';
-import { BrewingMethod, calculateWaterAmount, DEFAULT_COFFEE_AMOUNT } from '../../models';
+import { BrewingMethod, calculateWaterAmount, DEFAULT_COFFEE_AMOUNT, getEffectiveRatio, withRatio } from '../../models';
 
 const BrewingPage: NextPage = () => {
   const router = useRouter();
@@ -17,6 +18,13 @@ const BrewingPage: NextPage = () => {
   const { isRunning, startTimer, resetTimer } = useTimer();
   const [adjustedWaterAmount, setAdjustedWaterAmount] = useState<number | null>(null);
   const [coffeeDose, setCoffeeDose] = useState<number>(DEFAULT_COFFEE_AMOUNT);
+  const { preferences } = usePreferences();
+
+  // The method with the user's custom coffee:water ratio applied, if they set one
+  const brewMethod = useMemo(
+    () => (method ? withRatio(method, getEffectiveRatio(method, preferences.customRatios)) : null),
+    [method, preferences.customRatios]
+  );
   
   // Set method based on query parameter or default to V60
   useEffect(() => {
@@ -33,8 +41,8 @@ const BrewingPage: NextPage = () => {
   }, [methodId, router.isReady]);
   
   const handleStartBrewing = () => {
-    if (method) {
-      startTimer(method);
+    if (brewMethod) {
+      startTimer(brewMethod);
     }
   };
 
@@ -125,7 +133,7 @@ const BrewingPage: NextPage = () => {
                   </svg>
                   <div className="text-sm text-yellow-800 dark:text-yellow-200">
                     <p className="font-medium mb-1">Adjusted Recipe</p>
-                    <p>You've customized your coffee-to-water ratio. The brewing steps will remain the same, but adjust the water amounts accordingly.</p>
+                    <p>You've customized your coffee amount or coffee-to-water ratio. The brewing steps stay the same, and the water amounts in each step are adjusted to match.</p>
                   </div>
                 </div>
               </div>
@@ -151,7 +159,7 @@ const BrewingPage: NextPage = () => {
             <StepDisplay
               adjustedWaterAmount={adjustedWaterAmount}
               coffeeDose={coffeeDose}
-              brewingMethod={method}
+              brewingMethod={brewMethod}
             />
           </div>
         </div>

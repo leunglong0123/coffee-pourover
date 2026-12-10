@@ -9,6 +9,7 @@ const PREFERENCES_VERSION_KEY = 'coffee-pourover-preferences-version';
 export const defaultPreferences: UserPreferences = {
   preferredMethod: 'v60',
   customCoffeeAmounts: {},
+  customRatios: {},
   darkMode: false,
   darkModeOverridden: false,
 };
