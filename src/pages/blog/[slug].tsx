@@ -42,28 +42,59 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
     day: 'numeric',
   });
 
+  const siteUrl = 'https://coffeepourover.com';
+  const postUrl = `${siteUrl}/blog/${post.slug}`;
+  const lang = post.lang || 'en';
+  const metaTitle = post.metaTitle || post.title;
+  const metaDescription = post.metaDescription || post.excerpt;
+  const keywords = post.keywords || post.tags;
+  const ogImage = post.coverImage
+    ? (post.coverImage.startsWith('http') ? post.coverImage : `${siteUrl}${post.coverImage}`)
+    : '';
+  const ogLocale: Record<string, string> = { en: 'en_US', 'zh-Hant': 'zh_TW' };
+
+  // Language versions of this post, including itself, for hreflang links
+  const languageVersions: Record<string, string> = post.translations
+    ? { ...post.translations, [lang]: post.slug }
+    : {};
+  const languageLabels: Record<string, string> = { en: 'English', 'zh-Hant': '繁體中文' };
+  const otherLanguages = Object.entries(languageVersions).filter(([code]) => code !== lang);
+
   // Generate JSON-LD structured data
-  const structuredData = generateBlogStructuredData(post, 'https://coffeepourover.com');
+  const structuredData = generateBlogStructuredData(post, siteUrl);
 
   return (
     <Layout title={post.title}>
       <Head>
-        <title>{post.title} | Coffee Pourover</title>
-        <meta name="description" content={post.excerpt} />
+        <title>{`${metaTitle} | Coffee Pourover`}</title>
+        <meta name="description" content={metaDescription} />
+        <meta name="keywords" content={keywords.join(', ')} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.excerpt} />
-        <meta property="og:url" content={`https://coffeepourover.com/blog/${post.slug}`} />
-        {post.coverImage && (
-          <meta property="og:image" content={post.coverImage} />
-        )}
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={postUrl} />
+        {ogLocale[lang] && <meta property="og:locale" content={ogLocale[lang]} />}
+        {otherLanguages.map(([code]) => ogLocale[code] && (
+          <meta property="og:locale:alternate" content={ogLocale[code]} key={`og-${code}`} />
+        ))}
+        {ogImage && <meta property="og:image" content={ogImage} />}
+        <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
+        {ogImage && <meta name="twitter:image" content={ogImage} />}
         <meta property="article:published_time" content={post.date} />
         <meta property="article:author" content={post.author} />
         {post.tags.map((tag) => (
           <meta property="article:tag" content={tag} key={tag} />
         ))}
-        <link rel="canonical" href={`https://coffeepourover.com/blog/${post.slug}`} />
-        
+        <link rel="canonical" href={postUrl} />
+        {Object.entries(languageVersions).map(([code, slug]) => (
+          <link rel="alternate" hrefLang={code} href={`${siteUrl}/blog/${slug}`} key={`alt-${code}`} />
+        ))}
+        {languageVersions.en && (
+          <link rel="alternate" hrefLang="x-default" href={`${siteUrl}/blog/${languageVersions.en}`} />
+        )}
+
         {/* Add JSON-LD structured data */}
         <script
           type="application/ld+json"
@@ -71,7 +102,7 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
         />
       </Head>
 
-      <div className="max-w-4xl mx-auto">
+      <article className="max-w-4xl mx-auto" lang={lang}>
         {/* Back to blog link */}
         <div className="mb-6">
           <Link href="/blog">
@@ -94,6 +125,14 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
             <span className="mr-4">{formattedDate}</span>
             <span className="mr-4">·</span>
             <span>{post.readingTime} min read</span>
+            {otherLanguages.map(([code, slug]) => (
+              <React.Fragment key={code}>
+                <span className="mx-4">·</span>
+                <Link href={`/blog/${slug}`} hrefLang={code} lang={code} className="text-primary-700 dark:text-primary-400 hover:underline">
+                  {languageLabels[code] || code}
+                </Link>
+              </React.Fragment>
+            ))}
           </div>
           
           <div className="flex flex-wrap gap-2 mb-6">
@@ -110,7 +149,7 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
             <div className="rounded-lg overflow-hidden mb-8">
               <img 
                 src={post.coverImage} 
-                alt={post.title} 
+                alt={post.coverImageAlt || post.title} 
                 className="w-full h-auto" 
               />
             </div>
@@ -202,7 +241,7 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
             </div>
           </div>
         )}
-      </div>
+      </article>
     </Layout>
   );
 };
