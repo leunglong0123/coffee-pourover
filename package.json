@@ -11,7 +11,9 @@
     "task-master:dev": "node scripts/dev.js",
     "task-master:list": "node scripts/dev.js list",
     "task-master:generate": "node scripts/dev.js generate",
-    "task-master:parse-prd": "node scripts/dev.js parse-prd"
+    "task-master:parse-prd": "node scripts/dev.js parse-prd",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
@@ -46,9 +48,13 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.38.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@typescript-eslint/eslint-plugin": "^8.46.2",
     "@typescript-eslint/parser": "^8.46.2",
     "eslint": "^9.38.0",
-    "eslint-config-next": "^16.0.0"
+    "eslint-config-next": "^16.0.0",
+    "jsdom": "^31.0.1",
+    "vitest": "^3.2.7"
   }
 }
