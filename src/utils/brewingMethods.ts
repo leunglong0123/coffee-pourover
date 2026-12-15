@@ -671,6 +671,58 @@ export const fourSixMethod: BrewingMethod = {
   visualRepresentation: 'v60',
 };
 
+// Hario Switch hybrid: percolation for brightness and acidity,
+// then immersion for body. 15g in, 250g out.
+// The timer starts at the first pour, so step times match the brew clock.
+export const switchHybridMethod: BrewingMethod = {
+  id: 'switch-hybrid',
+  name: 'Hario Switch Hybrid',
+  icon: '🔀',
+  ratio: { coffee: 1, water: 16.67 }, // 15g in, 250g out
+  grindSize: 'medium-fine',
+  steps: [
+    {
+      id: 'switch-hybrid-step1',
+      description: 'Switch OPEN: pour 150g (percolation), finish pouring by 0:20',
+      duration: 20,
+      actionRequired: true,
+      visualIndicator: 'pour-1',
+      waterPortion: 0.6, // 150g out of 250g
+    },
+    {
+      id: 'switch-hybrid-step2',
+      description: 'Let it drain, close the switch at 1:00',
+      duration: 40,
+      actionRequired: false,
+      visualIndicator: 'drain',
+    },
+    {
+      id: 'switch-hybrid-step3',
+      description: 'At 1:00 - Close the switch and pour 100g (immersion)',
+      duration: 15,
+      actionRequired: true,
+      visualIndicator: 'pour-2',
+      waterPortion: 0.4, // 100g out of 250g
+    },
+    {
+      id: 'switch-hybrid-step4',
+      description: 'Steep with the switch closed until 2:00',
+      duration: 45,
+      actionRequired: false,
+      visualIndicator: 'wait',
+    },
+    {
+      id: 'switch-hybrid-step5',
+      description: 'At 2:00 - Open the switch and let it drain, done around 3:00-3:30',
+      duration: 75,
+      actionRequired: true,
+      visualIndicator: 'drain',
+    },
+  ],
+  totalTime: 195, // 3:15 in seconds
+  visualRepresentation: 'v60',
+};
+
 // Export a collection of all brewing methods
 export const brewingMethods: BrewingMethod[] = [
   v60Method,
@@ -681,6 +733,7 @@ export const brewingMethods: BrewingMethod[] = [
   hoffmannMethod,
   fourSixMethod,
   singlePourMethod,
+  switchHybridMethod,
 ];
 
 // Helper function to get a brewing method by ID (includes custom guides)
