@@ -6,9 +6,10 @@ import { useRouter } from 'next/router';
 interface LayoutProps {
   children: ReactNode;
   title: string;
+  hideTitle?: boolean; // pages that render their own <h1> (e.g. blog posts) set this
 }
 
-const Layout: React.FC<LayoutProps> = ({ children, title }) => {
+const Layout: React.FC<LayoutProps> = ({ children, title, hideTitle = false }) => {
   const router = useRouter();
   
   return (
@@ -88,7 +89,7 @@ const Layout: React.FC<LayoutProps> = ({ children, title }) => {
       </header>
       
       <main className="container mx-auto px-4 py-6 page-transition">
-        <h1 className="text-2xl font-bold mb-6 dark:text-white">{title}</h1>
+        {!hideTitle && <h1 className="text-2xl font-bold mb-6 dark:text-white">{title}</h1>}
         {children}
       </main>
       

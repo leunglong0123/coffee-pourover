@@ -11,6 +11,7 @@ import {
 } from '../../utils/blogService';
 import { BlogPost, generateBlogStructuredData } from '../../utils/blogTypes';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 interface BlogPostProps {
   post: BlogPost;
@@ -60,11 +61,15 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
   const languageLabels: Record<string, string> = { en: 'English', 'zh-Hant': '繁體中文' };
   const otherLanguages = Object.entries(languageVersions).filter(([code]) => code !== lang);
 
+  // The page renders the title as its own <h1>, so drop a leading markdown H1
+  // in the content to avoid showing (and indexing) the title twice.
+  const content = post.content.trim().replace(/^#\s+[^\n]*\n+/, '');
+
   // Generate JSON-LD structured data
   const structuredData = generateBlogStructuredData(post, siteUrl);
 
   return (
-    <Layout title={post.title}>
+    <Layout title={post.title} hideTitle>
       <Head>
         <title>{`${metaTitle} | Coffee Pourover`}</title>
         <meta name="description" content={metaDescription} />
@@ -102,66 +107,82 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
         />
       </Head>
 
-      <article className="max-w-4xl mx-auto" lang={lang}>
-        {/* Back to blog link */}
-        <div className="mb-6">
-          <Link href="/blog">
-            <button className="flex items-center text-primary-700 dark:text-primary-400 hover:underline">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-              Back to Blog
-            </button>
+      <article lang={lang} className="pb-4">
+        <div className="mx-auto max-w-[680px]">
+          {/* Back to blog link */}
+          <Link
+            href="/blog"
+            className="inline-flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-primary-700 dark:hover:text-primary-400 transition-colors mb-8"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Blog
           </Link>
+
+          {/* Post header */}
+          <header className="mb-8">
+            <h1 className="article-title text-[32px] leading-[1.2] md:text-[42px] md:leading-[1.15] font-bold tracking-tight text-gray-900 dark:text-gray-50 mb-4">
+              {post.title}
+            </h1>
+            <p className="article-subtitle text-xl md:text-[22px] leading-relaxed text-gray-500 dark:text-gray-400 mb-8">
+              {post.excerpt}
+            </p>
+
+            <div className="flex items-center gap-3 py-4 border-y border-gray-200 dark:border-gray-800">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 font-semibold" aria-hidden="true">
+                {post.author.charAt(0)}
+              </div>
+              <div className="min-w-0 text-sm">
+                <div className="font-medium text-gray-900 dark:text-gray-100">{post.author}</div>
+                <div className="flex flex-wrap items-center gap-x-2 text-gray-500 dark:text-gray-400">
+                  <span>{post.readingTime} min read</span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={post.date}>{formattedDate}</time>
+                  {otherLanguages.map(([code, slug]) => (
+                    <React.Fragment key={code}>
+                      <span aria-hidden="true">·</span>
+                      <Link href={`/blog/${slug}`} hrefLang={code} lang={code} className="text-primary-700 dark:text-primary-400 hover:underline">
+                        {languageLabels[code] || code}
+                      </Link>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </header>
         </div>
 
-        {/* Post header */}
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {post.title}
-          </h1>
-          
-          <div className="flex items-center text-gray-600 dark:text-gray-400 mb-4">
-            <span className="mr-4">{formattedDate}</span>
-            <span className="mr-4">·</span>
-            <span>{post.readingTime} min read</span>
-            {otherLanguages.map(([code, slug]) => (
-              <React.Fragment key={code}>
-                <span className="mx-4">·</span>
-                <Link href={`/blog/${slug}`} hrefLang={code} lang={code} className="text-primary-700 dark:text-primary-400 hover:underline">
-                  {languageLabels[code] || code}
-                </Link>
-              </React.Fragment>
-            ))}
+        {post.coverImage && (
+          <figure className="mx-auto max-w-4xl mb-10">
+            <img
+              src={post.coverImage}
+              alt={post.coverImageAlt || post.title}
+              className="w-full h-auto rounded-md"
+            />
+          </figure>
+        )}
+
+        <div className="mx-auto max-w-[680px]">
+          {/* Post content */}
+          <div className="article-body prose prose-lg md:prose-xl prose-gray dark:prose-invert max-w-none mb-12">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {content}
+            </ReactMarkdown>
           </div>
-          
-          <div className="flex flex-wrap gap-2 mb-6">
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 mb-10">
             {post.tags.map((tag) => (
-              <Link href={`/blog?tag=${encodeURIComponent(tag)}`} key={tag}>
-                <span className="text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-                  {tag}
-                </span>
+              <Link
+                href={`/blog?tag=${encodeURIComponent(tag)}`}
+                key={tag}
+                className="text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              >
+                {tag}
               </Link>
             ))}
           </div>
-          
-          {post.coverImage && (
-            <div className="rounded-lg overflow-hidden mb-8">
-              <img 
-                src={post.coverImage} 
-                alt={post.coverImageAlt || post.title} 
-                className="w-full h-auto" 
-              />
-            </div>
-          )}
-        </div>
-
-        {/* Post content */}
-        <div className="prose prose-lg dark:prose-invert max-w-none mb-10">
-          <ReactMarkdown>
-            {post.content}
-          </ReactMarkdown>
-        </div>
 
         {/* Social sharing */}
         <div className="border-t border-b border-gray-200 dark:border-gray-800 py-6 mb-10">
@@ -228,9 +249,11 @@ const BlogPostPage: React.FC<BlogPostProps> = ({ post, relatedPosts }) => {
           </p>
         </div>
 
+        </div>
+
         {/* Related posts */}
         {relatedPosts.length > 0 && (
-          <div className="mb-10">
+          <div className="mx-auto max-w-5xl mb-10 pt-10 border-t border-gray-200 dark:border-gray-800">
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
               Related Articles
             </h3>
