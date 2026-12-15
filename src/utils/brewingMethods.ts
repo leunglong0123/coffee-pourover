@@ -723,6 +723,72 @@ export const switchHybridMethod: BrewingMethod = {
   visualRepresentation: 'v60',
 };
 
+// Tetsu Kasuya's Hario Switch hybrid: hot percolation, then cooler immersion.
+// 20g in, 280g out (1:14). The timer starts at the first pour.
+export const kasuyaSwitchMethod: BrewingMethod = {
+  id: 'kasuya-switch',
+  name: 'Tetsu Kasuya Switch Hybrid',
+  icon: '🌡️',
+  ratio: { coffee: 1, water: 14 },
+  grindSize: 'medium-fine',
+  steps: [
+    {
+      id: 'kasuya-switch-step1',
+      description: 'Switch CLOSED: pour 60g hot water (90-93°C)',
+      duration: 10,
+      actionRequired: true,
+      visualIndicator: 'pour-1',
+      waterPortion: 0.214, // 60g out of 280g
+    },
+    {
+      id: 'kasuya-switch-step2',
+      description: 'Steep with the switch closed until 0:30',
+      duration: 20,
+      actionRequired: false,
+      visualIndicator: 'wait',
+    },
+    {
+      id: 'kasuya-switch-step3',
+      description: 'At 0:30 - Open the switch and pour 60g hot water (120g total)',
+      duration: 10,
+      actionRequired: true,
+      visualIndicator: 'pour-2',
+      waterPortion: 0.214, // 60g out of 280g
+    },
+    {
+      id: 'kasuya-switch-step4',
+      description: 'Let it percolate until 1:15. Cool the kettle to about 70°C',
+      duration: 35,
+      actionRequired: true,
+      visualIndicator: 'drain',
+    },
+    {
+      id: 'kasuya-switch-step5',
+      description: 'At 1:15 - Close the switch and pour 160g water at about 70°C (280g total)',
+      duration: 15,
+      actionRequired: true,
+      visualIndicator: 'pour-3',
+      waterPortion: 0.571, // 160g out of 280g
+    },
+    {
+      id: 'kasuya-switch-step6',
+      description: 'Steep with the switch closed until 1:45',
+      duration: 15,
+      actionRequired: false,
+      visualIndicator: 'wait',
+    },
+    {
+      id: 'kasuya-switch-step7',
+      description: 'At 1:45 - Open the switch and let it drain, done around 3:00',
+      duration: 75,
+      actionRequired: true,
+      visualIndicator: 'drain',
+    },
+  ],
+  totalTime: 180, // 3:00 in seconds
+  visualRepresentation: 'v60',
+};
+
 // Export a collection of all brewing methods
 export const brewingMethods: BrewingMethod[] = [
   v60Method,
@@ -734,6 +800,7 @@ export const brewingMethods: BrewingMethod[] = [
   fourSixMethod,
   singlePourMethod,
   switchHybridMethod,
+  kasuyaSwitchMethod,
 ];
 
 // Helper function to get a brewing method by ID (includes custom guides)
